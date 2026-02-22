@@ -19,5 +19,9 @@ export default defineConfig([
     outExtension: () => ({ js: '.min.js' }),
     minify: true,
     sourcemap: false,
+    footer: {
+      // Unwrap the default export so window.ResultFlowAnalytics is the SDK instance
+      js: 'ResultFlowAnalytics = ResultFlowAnalytics.default;',
+    },
   },
 ]);

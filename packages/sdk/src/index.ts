@@ -367,7 +367,6 @@ const sdk = new ResultFlowSDK();
 export default sdk;
 export { ResultFlowSDK };
 
-// Also expose on window for IIFE build
-if (typeof window !== 'undefined') {
-  (window as unknown as { ResultFlowAnalytics: ResultFlowSDK }).ResultFlowAnalytics = sdk;
-}
+// Note: For IIFE build, the global `ResultFlowAnalytics` is set via tsup's
+// globalName config + footer that unwraps the default export.
+// No manual window assignment needed here.
