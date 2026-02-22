@@ -63,7 +63,7 @@ class ResultFlowSDK {
       return;
     }
 
-    const defaults: Omit<SDKConfig, 'endpoint'> = {
+    const defaults: SDKConfig = {
       mode: 'hybrid',
       batchSize: 5,
       flushInterval: 10000,
@@ -103,11 +103,16 @@ class ResultFlowSDK {
     this.initialized = true;
 
     if (this.config.debug) {
+      const debugOnly = !this.config.endpoint;
       console.log('[ResultFlow] SDK initialized', {
         mode: this.config.mode,
         sessionId: this.sessionId,
         visitorId: this.visitorId,
+        endpoint: this.config.endpoint || '(console-only - no endpoint configured)',
       });
+      if (debugOnly) {
+        console.log('[ResultFlow] Running in CONSOLE-ONLY mode. Events will be logged to DevTools instead of sent to a server.');
+      }
     }
 
     // Auto-track page view on init

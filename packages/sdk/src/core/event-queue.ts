@@ -3,7 +3,7 @@ import { AnalyticsPayload } from '../types';
 export interface EventQueueConfig {
   batchSize: number;
   flushInterval: number;
-  endpoint: string;
+  endpoint?: string;
   debug: boolean;
 }
 
@@ -116,6 +116,14 @@ export class EventQueue {
     const eventsToSend = [...this.queue];
     this.queue = [];
 
+    // Debug-only mode: log remaining events
+    if (!this.config.endpoint) {
+      if (this.config.debug) {
+        console.log(`[ResultFlow] Flushing ${eventsToSend.length} remaining event(s) on unload`);
+      }
+      return;
+    }
+
     // Use sendBeacon for reliable delivery on page unload
     if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
       const blob = new Blob([JSON.stringify({ events: eventsToSend })], {
@@ -129,9 +137,21 @@ export class EventQueue {
   }
 
   /**
-   * Send events to endpoint
+   * Send events to endpoint (or log to console in debug-only mode)
    */
   private async sendEvents(events: AnalyticsPayload[]): Promise<void> {
+    // Debug-only mode: log to console when no endpoint is configured
+    if (!this.config.endpoint) {
+      if (this.config.debug) {
+        console.group(`[ResultFlow] 📦 Batch of ${events.length} event(s)`);
+        events.forEach((event, i) => {
+          console.log(`  Event ${i + 1}: ${event.event_type}`, event);
+        });
+        console.groupEnd();
+      }
+      return;
+    }
+
     const response = await fetch(this.config.endpoint, {
       method: 'POST',
       headers: {

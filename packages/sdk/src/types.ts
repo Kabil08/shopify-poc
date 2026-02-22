@@ -1,7 +1,7 @@
 // SDK Configuration
 export interface SDKConfig {
   mode: 'hybrid' | 'pixel-only';
-  endpoint: string;
+  endpoint?: string;
   debug?: boolean;
   batchSize?: number;
   flushInterval?: number;
