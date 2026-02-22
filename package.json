@@ -1,0 +1,30 @@
+{
+  "name": "resultflow-analytics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Analytics tracking platform for Shopify stores",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -ws",
+    "build:sdk": "npm run build -w @resultflow/sdk",
+    "build:dashboard": "npm run build -w @resultflow/dashboard",
+    "dev": "npm run dev -w @resultflow/dashboard",
+    "dev:dashboard": "npm run dev -w @resultflow/dashboard",
+    "lint": "npm run lint -ws --if-present",
+    "clean": "rm -rf node_modules packages/*/node_modules apps/*/node_modules packages/*/dist apps/*/dist"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "analytics",
+    "shopify",
+    "tracking",
+    "web-pixels"
+  ],
+  "author": "",
+  "license": "MIT"
+}
